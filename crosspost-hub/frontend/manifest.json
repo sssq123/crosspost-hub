@@ -1,0 +1,9 @@
+{
+  "name": "CrossPost Hub",
+  "short_name": "CrossPost",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#2854d8",
+  "description": "Create one resale listing and publish or export it to multiple marketplaces."
+}

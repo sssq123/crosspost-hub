@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CrossPost Hub - Reseller Cross Listing Dashboard</title>
+  <meta name="description" content="Create one resale listing and publish or export it to multiple marketplaces." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand-block">
+        <div class="brand-mark">CP</div>
+        <div>
+          <p class="eyebrow">Reseller OS</p>
+          <h1>CrossPost Hub</h1>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-route="dashboard">Dashboard</button>
+        <button class="nav-item" data-route="marketplaces">Marketplaces</button>
+        <button class="nav-item" data-route="listing">Create listing</button>
+        <button class="nav-item" data-route="inventory">Inventory</button>
+        <button class="nav-item" data-route="settings">Settings</button>
+      </nav>
+
+      <section class="sidebar-card">
+        <p class="eyebrow">Safety rule</p>
+        <p>Use OAuth or official API keys. Do not enter marketplace passwords into this app.</p>
+      </section>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Input once. Publish everywhere.</p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="top-actions">
+          <button class="ghost" id="exportAllBtn">Export data</button>
+          <button class="primary" data-route-button="listing">New listing</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="hero-card">
+          <div>
+            <p class="eyebrow">Cross listing cockpit</p>
+            <h3>One form for eBay, Etsy, Shopify, Depop partners, and manual exports.</h3>
+            <p class="muted">Connect supported platforms, create a universal listing, then publish through official APIs or export clean CSV files for platforms that require manual/bulk upload.</p>
+            <div class="hero-actions">
+              <button class="primary" data-route-button="listing">Create a listing</button>
+              <button class="secondary" data-route-button="marketplaces">Connect marketplaces</button>
+            </div>
+          </div>
+          <div class="status-grid" id="statusGrid"></div>
+        </div>
+
+        <div class="cards-grid three" id="metricsGrid"></div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Publishing queue</p>
+              <h3>Recent activity</h3>
+            </div>
+            <button class="ghost" id="clearActivityBtn">Clear</button>
+          </div>
+          <div id="activityList" class="activity-list"></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-marketplaces">
+        <div class="panel intro-panel">
+          <p class="eyebrow">Connections</p>
+          <h3>Sign in safely to supported marketplaces</h3>
+          <p class="muted">The live OAuth buttons point to your backend server. In demo mode, the buttons simulate a connection so you can test the workflow without credentials.</p>
+          <div class="inline-form">
+            <label for="serverUrlInline">Backend URL</label>
+            <input id="serverUrlInline" placeholder="https://your-app.onrender.com" />
+            <button class="secondary" id="saveServerInline">Save</button>
+          </div>
+        </div>
+        <div class="marketplace-grid" id="marketplaceGrid"></div>
+      </section>
+
+      <section class="view" id="view-listing">
+        <form class="listing-layout" id="listingForm">
+          <div class="panel listing-main">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Universal listing form</p>
+                <h3>Create once</h3>
+              </div>
+              <span class="pill">Autosaves locally</span>
+            </div>
+
+            <div class="form-grid two">
+              <label>Title
+                <input name="title" required maxlength="80" placeholder="Vintage Levi's 501 Jeans - W32 L30" />
+              </label>
+              <label>SKU
+                <input name="sku" required placeholder="SKU-001" />
+              </label>
+              <label>Brand
+                <input name="brand" placeholder="Nike, Apple, Levi's" />
+              </label>
+              <label>Category
+                <input name="category" placeholder="Clothing / Shoes / Electronics" />
+              </label>
+              <label>Condition
+                <select name="condition">
+                  <option>New</option>
+                  <option selected>Used - Excellent</option>
+                  <option>Used - Good</option>
+                  <option>Used - Fair</option>
+                  <option>For parts or repair</option>
+                </select>
+              </label>
+              <label>Quantity
+                <input name="quantity" type="number" min="1" value="1" />
+              </label>
+              <label>Price
+                <input name="price" type="number" min="0" step="0.01" placeholder="49.99" required />
+              </label>
+              <label>Currency
+                <select name="currency">
+                  <option>USD</option>
+                  <option>EUR</option>
+                  <option>GBP</option>
+                  <option>CAD</option>
+                </select>
+              </label>
+              <label>Size
+                <input name="size" placeholder="M, W32, EU 42" />
+              </label>
+              <label>Color
+                <input name="color" placeholder="Black, blue, multicolor" />
+              </label>
+              <label>Weight
+                <input name="weight" placeholder="1 lb / 500 g" />
+              </label>
+              <label>Shipping note
+                <input name="shipping" placeholder="Buyer pays, flat rate, local pickup" />
+              </label>
+            </div>
+
+            <label>Description
+              <textarea name="description" rows="8" required placeholder="Describe condition, measurements, flaws, included accessories, shipping details..."></textarea>
+            </label>
+
+            <div class="utility-row">
+              <button type="button" class="secondary" id="generateDescriptionBtn">Generate description draft</button>
+              <button type="button" class="ghost" id="fillSampleBtn">Fill sample</button>
+            </div>
+
+            <label>Tags / keywords
+              <input name="tags" placeholder="vintage, streetwear, y2k, leather" />
+            </label>
+
+            <div class="photo-panel">
+              <div>
+                <p class="eyebrow">Photos</p>
+                <p class="muted">For actual API publishing, upload photos to your own image host or storage bucket and paste public URLs below. The preview uploader is for drafting.</p>
+              </div>
+              <input id="photoInput" type="file" accept="image/*" multiple />
+              <div id="photoPreview" class="photo-preview"></div>
+              <label>Public image URLs
+                <textarea name="imageUrls" rows="3" placeholder="https://example.com/photo1.jpg&#10;https://example.com/photo2.jpg"></textarea>
+              </label>
+            </div>
+          </div>
+
+          <aside class="panel listing-side">
+            <div class="panel-header compact">
+              <div>
+                <p class="eyebrow">Destinations</p>
+                <h3>Choose sites</h3>
+              </div>
+            </div>
+            <div id="platformSelectors" class="platform-selectors"></div>
+
+            <details class="advanced-box" open>
+              <summary>Platform-specific fields</summary>
+              <div class="form-grid one compact-fields">
+                <label>eBay category ID
+                  <input name="ebayCategoryId" placeholder="Example: 11450" />
+                </label>
+                <label>eBay merchant location key
+                  <input name="ebayMerchantLocationKey" placeholder="MAIN" />
+                </label>
+                <label>eBay policy IDs
+                  <input name="ebayPolicyIds" placeholder="payment:return:fulfillment" />
+                </label>
+                <label>Etsy shop ID
+                  <input name="etsyShopId" placeholder="12345678" />
+                </label>
+                <label>Etsy taxonomy ID
+                  <input name="etsyTaxonomyId" placeholder="1" />
+                </label>
+                <label>Etsy shipping profile ID
+                  <input name="etsyShippingProfileId" placeholder="6722757781" />
+                </label>
+                <label>Etsy readiness state ID
+                  <input name="etsyReadinessStateId" placeholder="18201076875" />
+                </label>
+                <label>Shopify shop domain
+                  <input name="shopifyShop" placeholder="your-shop.myshopify.com" />
+                </label>
+                <label>Depop department / product type
+                  <input name="depopTaxonomy" placeholder="menswear:tshirts" />
+                </label>
+              </div>
+            </details>
+
+            <div class="publish-actions">
+              <button type="submit" class="primary">Publish or queue</button>
+              <button type="button" class="secondary" id="saveDraftBtn">Save draft</button>
+              <button type="button" class="ghost" id="exportCsvBtn">Export CSV templates</button>
+            </div>
+          </aside>
+        </form>
+      </section>
+
+      <section class="view" id="view-inventory">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Inventory control</p>
+              <h3>Listings and statuses</h3>
+            </div>
+            <div class="top-actions">
+              <button class="ghost" id="importDataBtn">Import JSON</button>
+              <button class="secondary" id="exportInventoryBtn">Export inventory</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="inventory-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>SKU</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="settings-grid">
+          <div class="panel">
+            <p class="eyebrow">Backend</p>
+            <h3>API server connection</h3>
+            <p class="muted">Deploy the included Node server, then paste its public URL here. OAuth sign-in and live publishing need this server because secrets must never be stored in the browser.</p>
+            <label>Backend URL
+              <input id="serverUrl" placeholder="https://your-backend.example.com" />
+            </label>
+            <label class="checkbox-row">
+              <input id="demoMode" type="checkbox" />
+              <span>Demo mode: simulate connections and publishing locally.</span>
+            </label>
+            <button class="primary" id="saveSettingsBtn">Save settings</button>
+          </div>
+
+          <div class="panel">
+            <p class="eyebrow">Data</p>
+            <h3>Backup and reset</h3>
+            <p class="muted">Your demo listings and connection statuses are stored in this browser only.</p>
+            <div class="publish-actions stretch">
+              <button class="secondary" id="downloadBackupBtn">Download backup</button>
+              <button class="danger" id="resetBtn">Reset local data</button>
+            </div>
+          </div>
+
+          <div class="panel wide">
+            <p class="eyebrow">Go live checklist</p>
+            <h3>Before publishing real listings</h3>
+            <ol class="checklist">
+              <li>Get official developer credentials for each marketplace you want to automate.</li>
+              <li>Deploy the included Node backend to a service like Render, Railway, Fly.io, or a VPS.</li>
+              <li>Add each marketplace OAuth callback URL to that marketplace developer dashboard.</li>
+              <li>Use OAuth for eBay, Etsy, and Shopify; use partner API keys only where the marketplace grants them.</li>
+              <li>Use manual CSV export for marketplaces that do not expose approved listing APIs to your account.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="messageDialog">
+    <div class="dialog-content">
+      <button class="dialog-close" id="closeDialog" aria-label="Close dialog">×</button>
+      <h3 id="dialogTitle">Message</h3>
+      <p id="dialogBody"></p>
+      <pre id="dialogCode" hidden></pre>
+    </div>
+  </dialog>
+
+  <input id="importFile" type="file" accept="application/json" hidden />
+  <script src="app.js"></script>
+</body>
+</html>
